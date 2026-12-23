@@ -17,7 +17,7 @@ Just like the homing pigeons of the past, Pifeon delivers your data straight to 
 - **Zero Cloud & Zero Accounts:** No registration, no email required, and no centralized database. Files travel strictly between nodes.
 - **Privacy-First & Copyleft:** Protected by the GNU GPLv3 license. Direct peer traffic uses ECDH P-256 key agreement and AES-256-GCM encryption. The signaling server is trusted to introduce the correct public keys.
 - **Direct TCP:** Transfers work over LAN/reachable IPv4 endpoints. Inbound TCP must be allowed on the sender; automatic NAT traversal and relay fallback are not implemented.
-- **Real-Time Progress Tracking:** Live transfer statistics showing bytes exchanged, transfer speed, and current file being transferred across all platforms (CLI/GUI).
+- **Real-Time Progress Tracking:** Live byte counts and current-file progress in the CLI and desktop app; the CLI also shows transfer speed.
 - **Lightweight & High-Performance:** Written in modern C# and optimized for low RAM consumption, even when streaming multi-gigabyte folders.
 
 ---
@@ -37,6 +37,8 @@ src/
 ├── Pifeon.Cli/           # 💻 Command Line Interface (Console Application)
 │   └── [Uses Spectre.Console for a rich, scriptable terminal experience]
 │
+├── Pifeon.App/           # Avalonia desktop app
+│
 ├── Pifeon.Server/        # 🌐 Ultra-lightweight signaling server
 │   └── [In-memory hub used exclusively for initial temporary-code pairing]
 ├── Pifeon.AppHost/       # Aspire development orchestrator
@@ -51,7 +53,7 @@ See [Peer transfer flows](docs/FLOWS.md) for Mermaid diagrams of pairing,
 secure connection setup, binary file transfer, and failure handling.
 
 ### Scenario A: One-Time Quick Transfer (WeTransfer Alternative)
-1. **The Sender** drops a file/folder into Pifeon.
+1. **The Sender** selects a file/folder in Pifeon.
 2. The client contacts `Pifeon.Server` and receives a temporary **10-character code** (valid for 5 minutes).
 3. **The Receiver** enters the code into their Pifeon instance.
 4. The peers exchange local IPv4 addresses, the sender's listening port, and ephemeral ECDH public keys through the server.
@@ -87,7 +89,18 @@ dotnet restore
 dotnet build --no-restore --configuration Release
 dotnet test --no-build --configuration Release
 dotnet run --project src/Pifeon.Cli -- --help
+dotnet run --project src/Pifeon.App
 ```
+
+The desktop app targets Windows, Linux, and macOS. Select **Send** to choose a
+file or folder and share the pairing code; select **Receive** to enter a code
+and choose a destination. Existing destination files with matching names are
+overwritten. The server URL can be changed in the app's signaling settings;
+leave it blank to use `PIFEON_SIGNALING_URL` or the configured default.
+The desktop interface uses Italian when the system UI language is Italian;
+otherwise it uses English.
+Transfers require a reachable sender over IPv4; NAT traversal and relay are not
+implemented. Cancelled or failed transfers may leave partial files.
 
 The Windows setup script in [`scripts/setup`](scripts/setup) can install the SDK,
 Docker Desktop, and the .NET Aspire workload. Linux developers need to install

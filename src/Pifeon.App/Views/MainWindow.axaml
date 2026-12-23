@@ -1,0 +1,107 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Pifeon.App.ViewModels"
+        x:Class="Pifeon.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="Pifeon" Width="800" Height="740" MinWidth="580" MinHeight="560">
+  <Window.Styles>
+    <Style Selector="TextBlock.heading">
+      <Setter Property="FontSize" Value="24" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+      <Setter Property="Opacity" Value="0.7" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="IndianRed" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+  </Window.Styles>
+  <ScrollViewer>
+    <StackPanel Margin="32" Spacing="16" MaxWidth="720">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Pifeon" FontSize="32" FontWeight="Bold" />
+        <TextBlock Text="{Binding Text.Tagline}" Classes="muted" />
+      </StackPanel>
+
+      <Expander Header="{Binding Text.ServerSettings}">
+        <StackPanel Spacing="6" Margin="0,10,0,0">
+          <TextBlock Text="{Binding Text.ServerUrl}" />
+          <TextBox Text="{Binding ServerUrl}" PlaceholderText="{Binding Text.ServerUrlPlaceholder}"
+                   AutomationProperties.Name="{Binding Text.ServerUrlAccessibleName}" />
+          <TextBlock Text="{Binding Text.ServerHint}" Classes="muted" />
+        </StackPanel>
+      </Expander>
+
+      <TabControl>
+        <TabItem Header="{Binding Text.Send}">
+          <StackPanel Margin="0,20,0,0" Spacing="14">
+            <TextBlock Text="{Binding Text.SendTitle}" Classes="heading" />
+            <TextBlock Text="{Binding Text.SendDescription}" Classes="muted" />
+            <TextBlock Text="{Binding Text.Source}" FontWeight="SemiBold" />
+            <TextBox Text="{Binding Sender.SourcePath}" IsReadOnly="True" PlaceholderText="{Binding Text.SourcePlaceholder}"
+                     AutomationProperties.Name="{Binding Text.SourceAccessibleName}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding !Sender.IsBusy}">
+              <Button Content="{Binding Text.ChooseFile}" Click="ChooseFile_Click" />
+              <Button Content="{Binding Text.ChooseFolder}" Click="ChooseSourceFolder_Click" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{Binding Text.CreateSessionAndSend}" Command="{Binding Sender.SendCommand}" IsEnabled="{Binding !Sender.IsBusy}" />
+              <Button Content="{Binding Text.Cancel}" Command="{Binding Sender.CancelCommand}" IsEnabled="{Binding Sender.IsBusy}" />
+            </StackPanel>
+            <Border BorderThickness="1" BorderBrush="Gray" CornerRadius="8" Padding="16">
+              <StackPanel Spacing="8">
+                <TextBlock Text="{Binding Text.PairingCode}" FontWeight="SemiBold" />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <TextBlock Text="{Binding Sender.Code}" FontSize="26" FontWeight="Bold" />
+                  <Button Content="{Binding Text.CopyCode}" Click="CopyCode_Click" IsEnabled="{Binding Sender.IsBusy}" />
+                </StackPanel>
+                <TextBlock Text="{Binding Text.PairingHint}" Classes="muted" />
+              </StackPanel>
+            </Border>
+            <TextBlock Text="{Binding Sender.Status}" FontWeight="SemiBold" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Sender.ProgressPercent}" />
+            <TextBlock Text="{Binding Sender.ProgressText}" />
+            <TextBlock Text="{Binding Sender.CurrentFile}" TextWrapping="Wrap" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Sender.FileProgressPercent}" />
+            <TextBlock Text="{Binding Sender.FileProgressText}" />
+            <TextBlock Text="{Binding Sender.Error}" Classes="error" />
+          </StackPanel>
+        </TabItem>
+        <TabItem Header="{Binding Text.Receive}">
+          <StackPanel Margin="0,20,0,0" Spacing="14">
+            <TextBlock Text="{Binding Text.ReceiveTitle}" Classes="heading" />
+            <TextBlock Text="{Binding Text.ReceiveDescription}" Classes="muted" />
+            <StackPanel Spacing="6" IsEnabled="{Binding !Receiver.IsBusy}">
+              <TextBlock Text="{Binding Text.PairingCode}" FontWeight="SemiBold" />
+              <TextBox Text="{Binding Receiver.Code}" PlaceholderText="{Binding Text.CodePlaceholder}" MaxLength="10"
+                       AutomationProperties.Name="{Binding Text.PairingCode}" />
+              <TextBlock Text="{Binding Text.DestinationFolder}" FontWeight="SemiBold" Margin="0,8,0,0" />
+              <TextBox Text="{Binding Receiver.DestinationPath}" IsReadOnly="True" PlaceholderText="{Binding Text.DestinationPlaceholder}"
+                       AutomationProperties.Name="{Binding Text.DestinationFolder}" />
+              <Button Content="{Binding Text.ChooseDestination}" Click="ChooseDestination_Click" />
+              <CheckBox IsChecked="{Binding Receiver.OverwriteAcknowledged}" Margin="0,8,0,0">
+                <TextBlock Text="{Binding Text.OverwriteWarning}" TextWrapping="Wrap" />
+              </CheckBox>
+              <TextBlock Text="{Binding Text.PartialFilesWarning}" Classes="muted" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{Binding Text.ConnectAndReceive}" Command="{Binding Receiver.ReceiveCommand}" IsEnabled="{Binding !Receiver.IsBusy}" />
+              <Button Content="{Binding Text.Cancel}" Command="{Binding Receiver.CancelCommand}" IsEnabled="{Binding Receiver.IsBusy}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Receiver.Status}" FontWeight="SemiBold" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Receiver.ProgressPercent}" />
+            <TextBlock Text="{Binding Receiver.ProgressText}" />
+            <TextBlock Text="{Binding Receiver.CurrentFile}" TextWrapping="Wrap" />
+            <ProgressBar Minimum="0" Maximum="100" Value="{Binding Receiver.FileProgressPercent}" />
+            <TextBlock Text="{Binding Receiver.FileProgressText}" />
+            <TextBlock Text="{Binding Receiver.Error}" Classes="error" />
+          </StackPanel>
+        </TabItem>
+      </TabControl>
+      <TextBlock Text="{Binding Text.NetworkHint}"
+                 Classes="muted" />
+    </StackPanel>
+  </ScrollViewer>
+</Window>

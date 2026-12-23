@@ -9,4 +9,7 @@
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pifeon.Core\Pifeon.Core.csproj" />
+  </ItemGroup>
 </Project>

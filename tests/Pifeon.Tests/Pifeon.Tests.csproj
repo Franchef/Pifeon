@@ -49,6 +49,7 @@
 		<PackageReference Include="xunit.v3.runner.utility" />
 	</ItemGroup>
 	<ItemGroup>
+		<ProjectReference Include="..\..\src\Pifeon.App\Pifeon.App.csproj" />
 		<ProjectReference Include="..\..\src\Pifeon.Core\Pifeon.Core.csproj" />
 		<ProjectReference Include="..\..\src\Pifeon.Server\Pifeon.Server.csproj" />
 	</ItemGroup>

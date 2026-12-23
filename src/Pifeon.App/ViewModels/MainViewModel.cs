@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Pifeon.App.Resources;
 using Pifeon.Core;
 using Pifeon.Core.Abstractions;
 
@@ -11,15 +12,17 @@ public partial class MainViewModel : ObservableObject
 
     public SenderViewModel Sender { get; }
     public ReceiverViewModel Receiver { get; }
+    public AppStrings Text { get; }
 
     public MainViewModel() : this(url => new PifeonServer(customUrl: url))
     {
     }
 
-    public MainViewModel(Func<string?, IPifeonServer> serverFactory)
+    public MainViewModel(Func<string?, IPifeonServer> serverFactory, AppStrings? text = null)
     {
-        Sender = new SenderViewModel(serverFactory, () => ServerUrl);
-        Receiver = new ReceiverViewModel(serverFactory, () => ServerUrl);
+        Text = text ?? new AppStrings();
+        Sender = new SenderViewModel(serverFactory, () => ServerUrl, Text);
+        Receiver = new ReceiverViewModel(serverFactory, () => ServerUrl, Text);
     }
 
     public async Task StopAsync()

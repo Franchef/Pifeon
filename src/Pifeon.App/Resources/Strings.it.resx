@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Tagline" xml:space="preserve"><value>Condividi file direttamente tra i tuoi dispositivi.</value></data>
+  <data name="ServerSettings" xml:space="preserve"><value>Impostazioni del server di segnalazione</value></data>
+  <data name="ServerUrl" xml:space="preserve"><value>URL del server</value></data>
+  <data name="ServerUrlPlaceholder" xml:space="preserve"><value>Predefinito o PIFEON_SIGNALING_URL</value></data>
+  <data name="ServerUrlAccessibleName" xml:space="preserve"><value>URL del server di segnalazione</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>Usa un server wss:// attendibile. ws:// è consentito solo per lo sviluppo in loopback.</value></data>
+  <data name="Send" xml:space="preserve"><value>Invia</value></data>
+  <data name="SendTitle" xml:space="preserve"><value>Invia un file o una cartella</value></data>
+  <data name="SendDescription" xml:space="preserve"><value>Scegli cosa condividere, poi comunica il codice di associazione al destinatario.</value></data>
+  <data name="Source" xml:space="preserve"><value>Origine</value></data>
+  <data name="SourcePlaceholder" xml:space="preserve"><value>Nessun file o cartella selezionati</value></data>
+  <data name="SourceAccessibleName" xml:space="preserve"><value>Percorso di origine</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Scegli file</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>Scegli cartella</value></data>
+  <data name="CreateSessionAndSend" xml:space="preserve"><value>Crea sessione e invia</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="PairingCode" xml:space="preserve"><value>Codice di associazione</value></data>
+  <data name="CopyCode" xml:space="preserve"><value>Copia codice</value></data>
+  <data name="PairingHint" xml:space="preserve"><value>Condividi questo codice privatamente. La sessione scade dopo cinque minuti se non viene stabilita una connessione.</value></data>
+  <data name="Receive" xml:space="preserve"><value>Ricevi</value></data>
+  <data name="ReceiveTitle" xml:space="preserve"><value>Ricevi file</value></data>
+  <data name="ReceiveDescription" xml:space="preserve"><value>Inserisci il codice del mittente e scegli dove salvare i file.</value></data>
+  <data name="CodePlaceholder" xml:space="preserve"><value>Codice di 10 caratteri</value></data>
+  <data name="DestinationFolder" xml:space="preserve"><value>Cartella di destinazione</value></data>
+  <data name="DestinationPlaceholder" xml:space="preserve"><value>Nessuna cartella selezionata</value></data>
+  <data name="ChooseDestination" xml:space="preserve"><value>Scegli destinazione</value></data>
+  <data name="OverwriteWarning" xml:space="preserve"><value>Ho capito che i file esistenti con lo stesso nome verranno sovrascritti.</value></data>
+  <data name="PartialFilesWarning" xml:space="preserve"><value>I trasferimenti annullati o non riusciti possono lasciare file incompleti.</value></data>
+  <data name="ConnectAndReceive" xml:space="preserve"><value>Connetti e ricevi</value></data>
+  <data name="NetworkHint" xml:space="preserve"><value>Le connessioni dirette richiedono un indirizzo IPv4 raggiungibile e una porta aperta sul mittente. Non sono disponibili relay o attraversamento NAT automatico.</value></data>
+  <data name="FileDialogTitle" xml:space="preserve"><value>Scegli un file da inviare</value></data>
+  <data name="SourceFolderDialogTitle" xml:space="preserve"><value>Scegli una cartella da inviare</value></data>
+  <data name="DestinationDialogTitle" xml:space="preserve"><value>Scegli una cartella di destinazione</value></data>
+  <data name="NonLocalFile" xml:space="preserve"><value>Il file selezionato non è un file locale.</value></data>
+  <data name="NonLocalFolder" xml:space="preserve"><value>La cartella selezionata non è una cartella locale.</value></data>
+  <data name="ClipboardUnavailable" xml:space="preserve"><value>Gli appunti non sono disponibili.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Pronto</value></data>
+  <data name="Transferring" xml:space="preserve"><value>Trasferimento in corso</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>Nessun file da trasferire</value></data>
+  <data name="FileProgress" xml:space="preserve"><value>File {0} di {1}: {2}</value></data>
+  <data name="BytesProgress" xml:space="preserve"><value>{0:N0} / {1:N0} byte</value></data>
+  <data name="CheckSelection" xml:space="preserve"><value>Controlla la selezione</value></data>
+  <data name="ChooseExistingSource" xml:space="preserve"><value>Scegli un file o una cartella esistente da inviare.</value></data>
+  <data name="CreatingSession" xml:space="preserve"><value>Creazione della sessione</value></data>
+  <data name="WaitingForReceiver" xml:space="preserve"><value>In attesa del destinatario</value></data>
+  <data name="Connected" xml:space="preserve"><value>Connesso</value></data>
+  <data name="TransferComplete" xml:space="preserve"><value>Trasferimento completato</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Annullato</value></data>
+  <data name="Failed" xml:space="preserve"><value>Non riuscito</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>La sessione è scaduta o la connessione è stata interrotta. Riprova.</value></data>
+  <data name="CheckDetails" xml:space="preserve"><value>Controlla i dati inseriti</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>Inserisci il codice di associazione di 10 caratteri.</value></data>
+  <data name="ChooseExistingDestination" xml:space="preserve"><value>Scegli una cartella di destinazione esistente.</value></data>
+  <data name="ConfirmOverwrite" xml:space="preserve"><value>Conferma che i file esistenti possono essere sovrascritti.</value></data>
+  <data name="ConnectingToSender" xml:space="preserve"><value>Connessione al mittente</value></data>
+  <data name="WaitingForFileInfo" xml:space="preserve"><value>In attesa delle informazioni sui file</value></data>
+  <data name="SessionNotFound" xml:space="preserve"><value>Il codice di associazione non è valido o è scaduto.</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>Sono state richieste troppe sessioni. Riprova più tardi.</value></data>
+  <data name="ErrorDetails" xml:space="preserve"><value>Errore: {0}</value></data>
+</root>

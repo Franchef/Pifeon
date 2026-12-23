@@ -1,4 +1,6 @@
 using Moq;
+using System.Globalization;
+using Pifeon.App.Resources;
 using Pifeon.App.ViewModels;
 using Pifeon.Core.Abstractions;
 
@@ -6,11 +8,13 @@ namespace Pifeon.Tests.AppTests;
 
 public sealed class TransferViewModelTests
 {
+    private static readonly AppStrings English = new(CultureInfo.GetCultureInfo("en"));
+
     [Fact]
     public async Task Receive_RejectsInvalidCodeAndUnconfirmedOverwrite()
     {
         var server = new Mock<IPifeonServer>(MockBehavior.Strict);
-        var vm = new ReceiverViewModel(_ => server.Object, () => null)
+        var vm = new ReceiverViewModel(_ => server.Object, () => null, English)
         {
             Code = "invalid",
             DestinationPath = Path.GetTempPath()
@@ -42,7 +46,7 @@ public sealed class TransferViewModelTests
         receiver.Setup(r => r.ReceiveToDirectoryAsync(Path.GetTempPath(), It.IsAny<CancellationToken>()))
             .Callback(() => calls.Add("receive"))
             .Returns(Task.CompletedTask);
-        var vm = new ReceiverViewModel(_ => server.Object, () => null)
+        var vm = new ReceiverViewModel(_ => server.Object, () => null, English)
         {
             Code = " 23456789ab ",
             DestinationPath = Path.GetTempPath(),
@@ -71,7 +75,7 @@ public sealed class TransferViewModelTests
         server.Setup(s => s.CreateSessionHandleAsync(It.IsAny<CancellationToken>())).ReturnsAsync(session.Object);
         sender.Setup(s => s.SendAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .Returns((string _, CancellationToken ct) => Task.Delay(Timeout.InfiniteTimeSpan, ct));
-        var vm = new SenderViewModel(_ => server.Object, () => null) { SourcePath = Path.GetTempPath() };
+        var vm = new SenderViewModel(_ => server.Object, () => null, English) { SourcePath = Path.GetTempPath() };
 
         Task operation = vm.SendCommand.ExecuteAsync(null);
         Assert.True(vm.IsBusy);
@@ -100,7 +104,7 @@ public sealed class TransferViewModelTests
         var server = new Mock<IPifeonServer>();
         server.Setup(s => s.JoinSessionHandleAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("Session expired"));
-        var vm = new ReceiverViewModel(_ => server.Object, () => null)
+        var vm = new ReceiverViewModel(_ => server.Object, () => null, English)
         {
             Code = "23456789AB",
             DestinationPath = Path.GetTempPath(),
@@ -110,7 +114,7 @@ public sealed class TransferViewModelTests
         await vm.ReceiveCommand.ExecuteAsync(null);
 
         Assert.Equal("Failed", vm.Status);
-        Assert.Equal("Session expired", vm.Error);
+        Assert.Equal("Error: Session expired", vm.Error);
         Assert.False(vm.IsBusy);
     }
 
@@ -127,7 +131,7 @@ public sealed class TransferViewModelTests
                 await Task.Delay(Timeout.InfiniteTimeSpan, ct);
                 throw new InvalidOperationException("The delay should have been cancelled.");
             });
-        var vm = new ReceiverViewModel(_ => server.Object, () => null)
+        var vm = new ReceiverViewModel(_ => server.Object, () => null, English)
         {
             Code = "23456789AB",
             DestinationPath = Path.GetTempPath(),

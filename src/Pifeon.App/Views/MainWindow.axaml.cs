@@ -24,13 +24,13 @@ public partial class MainWindow : Window
         {
             IReadOnlyList<IStorageFile> files = await StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
-                Title = "Choose a file to send",
+                Title = vm.Text.FileDialogTitle,
                 AllowMultiple = false
             });
             if (files.Count > 0)
-                vm.Sender.SourcePath = files[0].TryGetLocalPath() ?? throw new InvalidOperationException("The selected file is not a local file.");
+                vm.Sender.SourcePath = files[0].TryGetLocalPath() ?? throw new InvalidOperationException(vm.Text.NonLocalFile);
         }
-        catch (Exception ex) { vm.Sender.Error = ex.Message; }
+        catch (Exception ex) { vm.Sender.Error = vm.Text.FormatError(ex); }
     }
 
     private async void ChooseSourceFolder_Click(object? sender, RoutedEventArgs e)
@@ -40,13 +40,13 @@ public partial class MainWindow : Window
         {
             IReadOnlyList<IStorageFolder> folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
             {
-                Title = "Choose a folder to send",
+                Title = vm.Text.SourceFolderDialogTitle,
                 AllowMultiple = false
             });
             if (folders.Count > 0)
-                vm.Sender.SourcePath = folders[0].TryGetLocalPath() ?? throw new InvalidOperationException("The selected folder is not a local folder.");
+                vm.Sender.SourcePath = folders[0].TryGetLocalPath() ?? throw new InvalidOperationException(vm.Text.NonLocalFolder);
         }
-        catch (Exception ex) { vm.Sender.Error = ex.Message; }
+        catch (Exception ex) { vm.Sender.Error = vm.Text.FormatError(ex); }
     }
 
     private async void ChooseDestination_Click(object? sender, RoutedEventArgs e)
@@ -56,16 +56,16 @@ public partial class MainWindow : Window
         {
             IReadOnlyList<IStorageFolder> folders = await StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
             {
-                Title = "Choose a destination folder",
+                Title = vm.Text.DestinationDialogTitle,
                 AllowMultiple = false
             });
             if (folders.Count > 0)
             {
-                vm.Receiver.DestinationPath = folders[0].TryGetLocalPath() ?? throw new InvalidOperationException("The selected folder is not a local folder.");
+                vm.Receiver.DestinationPath = folders[0].TryGetLocalPath() ?? throw new InvalidOperationException(vm.Text.NonLocalFolder);
                 vm.Receiver.OverwriteAcknowledged = false;
             }
         }
-        catch (Exception ex) { vm.Receiver.Error = ex.Message; }
+        catch (Exception ex) { vm.Receiver.Error = vm.Text.FormatError(ex); }
     }
 
     private async void CopyCode_Click(object? sender, RoutedEventArgs e)
@@ -73,10 +73,10 @@ public partial class MainWindow : Window
         if (DataContext is not MainViewModel vm || string.IsNullOrEmpty(vm.Sender.Code)) return;
         try
         {
-            if (Clipboard is null) throw new InvalidOperationException("The clipboard is unavailable.");
+            if (Clipboard is null) throw new InvalidOperationException(vm.Text.ClipboardUnavailable);
             await Clipboard.SetTextAsync(vm.Sender.Code);
         }
-        catch (Exception ex) { vm.Sender.Error = ex.Message; }
+        catch (Exception ex) { vm.Sender.Error = vm.Text.FormatError(ex); }
     }
 
     private async void OnClosing(object? sender, WindowClosingEventArgs e)

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Pifeon.App.Resources;
 using Pifeon.Core.Abstractions;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
@@ -15,17 +16,20 @@ public abstract partial class TransferViewModel : ObservableObject
     private int _operationId;
     private long _lastProgressTimestamp;
 
-    protected TransferViewModel(Func<string?, IPifeonServer> serverFactory, Func<string?> serverUrl)
+    protected TransferViewModel(Func<string?, IPifeonServer> serverFactory, Func<string?> serverUrl, AppStrings? text)
     {
         ServerFactory = serverFactory;
         ServerUrl = serverUrl;
+        Text = text ?? new AppStrings();
+        Status = Text.Ready;
     }
 
     protected Func<string?, IPifeonServer> ServerFactory { get; }
     protected Func<string?> ServerUrl { get; }
+    protected AppStrings Text { get; }
 
     [ObservableProperty] private bool _isBusy;
-    [ObservableProperty] private string _status = "Ready";
+    [ObservableProperty] private string _status = string.Empty;
     [ObservableProperty] private string _error = string.Empty;
     [ObservableProperty] private string _currentFile = string.Empty;
     [ObservableProperty] private string _progressText = string.Empty;
@@ -80,15 +84,15 @@ public abstract partial class TransferViewModel : ObservableObject
 
         OnUiThread(() =>
         {
-            Status = "Transferring";
+            Status = Text.Transferring;
             CurrentFile = progress.TotalFiles == 0
-                ? "No files to transfer"
-                : $"File {progress.FileIndex} of {progress.TotalFiles}: {progress.RelativePath}";
-            ProgressText = $"{progress.TotalBytesTransferred:N0} / {progress.TotalSizeBytes:N0} bytes";
+                ? Text.NoFiles
+                : Text.FormatFileProgress(progress.FileIndex, progress.TotalFiles, progress.RelativePath);
+            ProgressText = Text.FormatBytesProgress(progress.TotalBytesTransferred, progress.TotalSizeBytes);
             ProgressPercent = progress.TotalSizeBytes == 0
                 ? (progress.IsTransferCompleted ? 100 : 0)
                 : Math.Clamp(100d * progress.TotalBytesTransferred / progress.TotalSizeBytes, 0, 100);
-            FileProgressText = $"{progress.FileBytesTransferred:N0} / {progress.FileSizeBytes:N0} bytes";
+            FileProgressText = Text.FormatBytesProgress(progress.FileBytesTransferred, progress.FileSizeBytes);
             FileProgressPercent = progress.FileSizeBytes == 0
                 ? (progress.IsFileCompleted ? 100 : 0)
                 : Math.Clamp(100d * progress.FileBytesTransferred / progress.FileSizeBytes, 0, 100);

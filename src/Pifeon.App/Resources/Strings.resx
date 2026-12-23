@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Tagline" xml:space="preserve"><value>Share files directly between your devices.</value></data>
+  <data name="ServerSettings" xml:space="preserve"><value>Signaling server settings</value></data>
+  <data name="ServerUrl" xml:space="preserve"><value>Server URL</value></data>
+  <data name="ServerUrlPlaceholder" xml:space="preserve"><value>Default or PIFEON_SIGNALING_URL</value></data>
+  <data name="ServerUrlAccessibleName" xml:space="preserve"><value>Signaling server URL</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>Use a trusted wss:// server. ws:// is allowed only for loopback development.</value></data>
+  <data name="Send" xml:space="preserve"><value>Send</value></data>
+  <data name="SendTitle" xml:space="preserve"><value>Send a file or folder</value></data>
+  <data name="SendDescription" xml:space="preserve"><value>Choose what to share, then give the pairing code to your receiver.</value></data>
+  <data name="Source" xml:space="preserve"><value>Source</value></data>
+  <data name="SourcePlaceholder" xml:space="preserve"><value>No file or folder selected</value></data>
+  <data name="SourceAccessibleName" xml:space="preserve"><value>Source path</value></data>
+  <data name="ChooseFile" xml:space="preserve"><value>Choose file</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="CreateSessionAndSend" xml:space="preserve"><value>Create session and send</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="PairingCode" xml:space="preserve"><value>Pairing code</value></data>
+  <data name="CopyCode" xml:space="preserve"><value>Copy code</value></data>
+  <data name="PairingHint" xml:space="preserve"><value>Share this code privately. The session expires after five minutes if not connected.</value></data>
+  <data name="Receive" xml:space="preserve"><value>Receive</value></data>
+  <data name="ReceiveTitle" xml:space="preserve"><value>Receive files</value></data>
+  <data name="ReceiveDescription" xml:space="preserve"><value>Enter the code from the sender and choose where to save the files.</value></data>
+  <data name="CodePlaceholder" xml:space="preserve"><value>10-character code</value></data>
+  <data name="DestinationFolder" xml:space="preserve"><value>Destination folder</value></data>
+  <data name="DestinationPlaceholder" xml:space="preserve"><value>No folder selected</value></data>
+  <data name="ChooseDestination" xml:space="preserve"><value>Choose destination</value></data>
+  <data name="OverwriteWarning" xml:space="preserve"><value>I understand existing files with the same names will be overwritten.</value></data>
+  <data name="PartialFilesWarning" xml:space="preserve"><value>Cancelled or failed transfers may leave partial files.</value></data>
+  <data name="ConnectAndReceive" xml:space="preserve"><value>Connect and receive</value></data>
+  <data name="NetworkHint" xml:space="preserve"><value>Direct connections require a reachable IPv4 address and an open sender port. There is no relay or automatic NAT traversal.</value></data>
+  <data name="FileDialogTitle" xml:space="preserve"><value>Choose a file to send</value></data>
+  <data name="SourceFolderDialogTitle" xml:space="preserve"><value>Choose a folder to send</value></data>
+  <data name="DestinationDialogTitle" xml:space="preserve"><value>Choose a destination folder</value></data>
+  <data name="NonLocalFile" xml:space="preserve"><value>The selected file is not a local file.</value></data>
+  <data name="NonLocalFolder" xml:space="preserve"><value>The selected folder is not a local folder.</value></data>
+  <data name="ClipboardUnavailable" xml:space="preserve"><value>The clipboard is unavailable.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Transferring" xml:space="preserve"><value>Transferring</value></data>
+  <data name="NoFiles" xml:space="preserve"><value>No files to transfer</value></data>
+  <data name="FileProgress" xml:space="preserve"><value>File {0} of {1}: {2}</value></data>
+  <data name="BytesProgress" xml:space="preserve"><value>{0:N0} / {1:N0} bytes</value></data>
+  <data name="CheckSelection" xml:space="preserve"><value>Check your selection</value></data>
+  <data name="ChooseExistingSource" xml:space="preserve"><value>Choose an existing file or folder to send.</value></data>
+  <data name="CreatingSession" xml:space="preserve"><value>Creating session</value></data>
+  <data name="WaitingForReceiver" xml:space="preserve"><value>Waiting for receiver</value></data>
+  <data name="Connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="TransferComplete" xml:space="preserve"><value>Transfer complete</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Interrupted" xml:space="preserve"><value>The session timed out or the connection was interrupted. Try again.</value></data>
+  <data name="CheckDetails" xml:space="preserve"><value>Check your details</value></data>
+  <data name="InvalidCode" xml:space="preserve"><value>Enter the 10-character pairing code.</value></data>
+  <data name="ChooseExistingDestination" xml:space="preserve"><value>Choose an existing destination folder.</value></data>
+  <data name="ConfirmOverwrite" xml:space="preserve"><value>Confirm that existing files may be overwritten.</value></data>
+  <data name="ConnectingToSender" xml:space="preserve"><value>Connecting to sender</value></data>
+  <data name="WaitingForFileInfo" xml:space="preserve"><value>Waiting for file information</value></data>
+  <data name="SessionNotFound" xml:space="preserve"><value>The pairing code is invalid or has expired.</value></data>
+  <data name="RateLimited" xml:space="preserve"><value>Too many sessions were requested. Try again later.</value></data>
+  <data name="ErrorDetails" xml:space="preserve"><value>Error: {0}</value></data>
+</root>

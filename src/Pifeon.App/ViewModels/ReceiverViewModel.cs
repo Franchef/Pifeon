@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Pifeon.App.Resources;
 using Pifeon.Core.Abstractions;
 
 namespace Pifeon.App.ViewModels;
@@ -8,8 +9,8 @@ public partial class ReceiverViewModel : TransferViewModel
 {
     private const string CodeAlphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
-    public ReceiverViewModel(Func<string?, IPifeonServer> serverFactory, Func<string?> serverUrl)
-        : base(serverFactory, serverUrl)
+    public ReceiverViewModel(Func<string?, IPifeonServer> serverFactory, Func<string?> serverUrl, AppStrings? text = null)
+        : base(serverFactory, serverUrl, text)
     {
     }
 
@@ -23,50 +24,50 @@ public partial class ReceiverViewModel : TransferViewModel
         string normalizedCode = Code.Trim().ToUpperInvariant();
         if (normalizedCode.Length != 10 || normalizedCode.Any(c => !CodeAlphabet.Contains(c)))
         {
-            Status = "Check your details";
-            Error = "Enter the 10-character pairing code.";
+            Status = Text.CheckDetails;
+            Error = Text.InvalidCode;
             return;
         }
         if (!Directory.Exists(DestinationPath))
         {
-            Status = "Check your details";
-            Error = "Choose an existing destination folder.";
+            Status = Text.CheckDetails;
+            Error = Text.ChooseExistingDestination;
             return;
         }
         if (!OverwriteAcknowledged)
         {
-            Status = "Check your details";
-            Error = "Confirm that existing files may be overwritten.";
+            Status = Text.CheckDetails;
+            Error = Text.ConfirmOverwrite;
             return;
         }
 
         CancellationToken ct = Begin();
         try
         {
-            Status = "Connecting to sender";
+            Status = Text.ConnectingToSender;
             await using IPifeonServer server = ServerFactory(ServerUrl());
             await using IReceiverSession session = await server.JoinSessionHandleAsync(normalizedCode, ct);
             await using IReceiver receiver = await session.GetReceiverAsync(ct);
-            Status = "Waiting for file information";
+            Status = Text.WaitingForFileInfo;
             receiver.OnTransferProgressChanged += ReportProgress;
             await receiver.ConnectAndGetManifestAsync(normalizedCode, ct);
             await receiver.ReceiveToDirectoryAsync(DestinationPath, ct);
             ProgressPercent = 100;
-            Status = "Transfer complete";
+            Status = Text.TransferComplete;
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
         {
-            Status = "Cancelled";
+            Status = Text.Cancelled;
         }
         catch (OperationCanceledException)
         {
-            Status = "Failed";
-            Error = "The session timed out or the connection was interrupted. Try again.";
+            Status = Text.Failed;
+            Error = Text.Interrupted;
         }
         catch (Exception ex)
         {
-            Status = "Failed";
-            Error = ex.Message;
+            Status = Text.Failed;
+            Error = Text.FormatError(ex);
         }
         finally
         {

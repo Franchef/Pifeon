@@ -1,4 +1,7 @@
+using System.Globalization;
+using Pifeon.App.Resources;
 using Pifeon.App.ViewModels;
+using Pifeon.Core;
 
 namespace Pifeon.IntegrationTests;
 
@@ -8,8 +11,10 @@ public sealed class DesktopTransferTests : IClassFixture<DirectTransferServerFix
 
     public DesktopTransferTests(DirectTransferServerFixture factory) => _factory = factory;
 
-    [Fact]
-    public async Task ViewModels_TransferFolderThroughRealServerAndDirectConnection()
+    [Theory]
+    [InlineData("en-US", "Transfer complete")]
+    [InlineData("it-IT", "Trasferimento completato")]
+    public async Task ViewModels_TransferFolderThroughRealServerAndDirectConnection(string cultureName, string completed)
     {
         string root = Path.Combine(Path.GetTempPath(), $"pifeon_desktop_{Guid.NewGuid():N}");
         string source = Path.Combine(root, "source");
@@ -24,8 +29,9 @@ public sealed class DesktopTransferTests : IClassFixture<DirectTransferServerFix
             await File.WriteAllBytesAsync(Path.Combine(source, "empty.txt"), [], testToken);
             using HttpClient client = _factory.CreateClient();
             var serverUrl = new UriBuilder(client.BaseAddress!) { Scheme = "ws" }.Uri.ToString();
-            var sender = new MainViewModel { ServerUrl = serverUrl };
-            var receiver = new MainViewModel { ServerUrl = serverUrl };
+            var text = new AppStrings(CultureInfo.GetCultureInfo(cultureName));
+            var sender = new MainViewModel(url => new PifeonServer(customUrl: url), text) { ServerUrl = serverUrl };
+            var receiver = new MainViewModel(url => new PifeonServer(customUrl: url), text) { ServerUrl = serverUrl };
             sender.Sender.SourcePath = source;
             receiver.Receiver.DestinationPath = destination;
             receiver.Receiver.OverwriteAcknowledged = true;
@@ -47,8 +53,8 @@ public sealed class DesktopTransferTests : IClassFixture<DirectTransferServerFix
                 await Task.WhenAll(sender.StopAsync(), receiver.StopAsync());
             }
 
-            Assert.Equal("Transfer complete", sender.Sender.Status);
-            Assert.Equal("Transfer complete", receiver.Receiver.Status);
+            Assert.Equal(completed, sender.Sender.Status);
+            Assert.Equal(completed, receiver.Receiver.Status);
             Assert.Equal(data, await File.ReadAllBytesAsync(Path.Combine(destination, "nested", "file.bin"), testToken));
             Assert.Empty(await File.ReadAllBytesAsync(Path.Combine(destination, "empty.txt"), testToken));
         }

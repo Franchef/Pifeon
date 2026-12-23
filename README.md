@@ -97,6 +97,8 @@ file or folder and share the pairing code; select **Receive** to enter a code
 and choose a destination. Existing destination files with matching names are
 overwritten. The server URL can be changed in the app's signaling settings;
 leave it blank to use `PIFEON_SIGNALING_URL` or the configured default.
+The desktop interface uses Italian when the system UI language is Italian;
+otherwise it uses English.
 Transfers require a reachable sender over IPv4; NAT traversal and relay are not
 implemented. Cancelled or failed transfers may leave partial files.
 
